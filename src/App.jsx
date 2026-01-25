@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Calculator, CircuitBoardIcon, Code, Facebook, GitGraphIcon, LampDeskIcon, Languages, Laptop, Laptop2Icon, Mail, MapPinMinus, Phone, SearchCheck, Star } from "lucide-react";
+import { Calculator, CircuitBoardIcon, Code, Facebook, GitGraphIcon, LampDeskIcon, Languages, Laptop, Laptop2Icon, Mail, MapPinMinus, Phone, SearchCheck, Send, Star } from "lucide-react";
+import Media from "./Media";
 
 function cx(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -231,11 +232,11 @@ function SectionTitle({ title, subtitle }) {
       <div className="inline-block">
         <h2 className="text-3xl sm:text-4xl font-bold">{title}</h2>
         <div className="mt-3">
-          <span className="block h-1 w-14 rounded bg-[var(--accent)]" />
-          <span className="mt-2 block h-1 w-8 rounded bg-[var(--accent)]" />
+          <span className="block h-1 w-14 rounded bg-(--accent)" />
+          <span className="mt-2 block h-1 w-8 rounded bg-(--accent)" />
         </div>
       </div>
-      {subtitle && <p className="mt-4 text-sm text-[var(--subtext)]">{subtitle}</p>}
+      {subtitle && <p className="mt-4 text-sm text-(--subtext)">{subtitle}</p>}
     </div>
   );
 }
@@ -256,10 +257,10 @@ function SkillCard({ title, list }) {
           <div key={s.name}>
             <div className="flex items-center justify-between">
               <p className="text-sm font-semibold">{s.name}</p>
-              <p className="text-xs text-[var(--subtext)]">{s.value}%</p>
+              <p className="text-xs text-(--subtext)">{s.value}%</p>
             </div>
-            <div className="mt-2 h-2 rounded-full bg-[var(--muted)] overflow-hidden">
-              <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${s.value}%` }} />
+            <div className="mt-2 h-2 rounded-full bg-(--muted) overflow-hidden">
+              <div className="h-full rounded-full bg-(--accent)" style={{ width: `${s.value}%` }} />
             </div>
           </div>
         ))}
@@ -276,19 +277,19 @@ function TimelineCard({ title, items }) {
       whileInView="show"
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45 }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6 sm:p-8 shadow-soft"
+      className="rounded-2xl border border-(--border) bg-(--panel) p-6 sm:p-8 shadow-soft"
     >
       <h3 className="text-xl font-semibold">{title}</h3>
 
       <div className="mt-6 relative pl-6">
-        <div className="absolute left-2 top-0 bottom-0 w-[2px] bg-[var(--accent)] opacity-80" />
+        <div className="absolute left-2 top-0 bottom-0 w-0.5 bg-(--accent) opacity-80" />
         <div className="space-y-6">
           {items.map((it, idx) => (
             <div key={`${it.title}-${idx}`} className="relative">
-              <div className="absolute -left-[20px] top-1.5 h-3 w-3 rounded-full bg-[var(--accent)]" />
-              <p className="text-xs text-[var(--subtext)]">{it.date}</p>
+              <div className="absolute -left-5 top-1.5 h-3 w-3 rounded-full bg-(--accent)" />
+              <p className="text-xs text-(--subtext)">{it.date}</p>
               <h4 className="mt-1 font-semibold">{it.title}</h4>
-              <p className="mt-2 text-sm text-[var(--subtext)] leading-relaxed text-justify">{it.text}</p>
+              <p className="mt-2 text-sm text-(--subtext) leading-relaxed text-justify">{it.text}</p>
             </div>
           ))}
         </div>
@@ -308,8 +309,8 @@ function Input({ label, value, onChange, placeholder, type = "text", required })
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         className={cx(
-          "w-full rounded-xl border bg-[var(--input-bg)] px-4 py-3 text-[var(--text)] placeholder:text-[var(--placeholder)] outline-none transition",
-          "border-[var(--border-strong)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/30"
+          "w-full rounded-xl border bg-(--input-bg) px-4 py-3 text-(--text) placeholder:text-(--placeholder) outline-none transition",
+          "border-(--border-strong) focus:border-(--accent) focus:ring-2 focus:ring-(--accent)/30"
         )}
       />
     </div>
@@ -321,7 +322,7 @@ function SidebarContent({ activeId, sections, onNav, onCopy, mobileClose }) {
     <div className="relative h-full w-full">
       <div className="mt-2">
         <div className="relative inline-block logoFrame px-5 py-3">
-          <button onClick={() => onNav("home")} className="text-2xl font-semibold tracking-[0.25em] text-[var(--text)] ">
+          <button onClick={() => onNav("home")} className="text-2xl font-semibold tracking-[0.25em] text-(--text) ">
             <span className="accent text-3xl font-bold font-['clicker']">
               H
             </span>
@@ -329,6 +330,7 @@ function SidebarContent({ activeId, sections, onNav, onCopy, mobileClose }) {
           </button>
         </div>
       </div>
+      <Media />
 
       <nav className="mt-10">
         <ul className="space-y-2">
@@ -341,13 +343,13 @@ function SidebarContent({ activeId, sections, onNav, onCopy, mobileClose }) {
                   onClick={() => onNav(s.id)}
                   className={cx(
                     "w-full flex items-center gap-3 rounded-lg px-3 py-1.5 text-left border transition",
-                    active ? "bg-[var(--soft)] border-[var(--border)]" : "border-transparent hover:bg-[var(--soft)] hover:border-[var(--border)]"
+                    active ? "bg-(--soft) border-(--border)" : "border-transparent hover:bg-(--soft) hover:border-(--border)"
                   )}
                 >
-                  <span className={cx("h-5 w-5", active ? "text-[var(--accent)]" : "text-[var(--text)]")}>
+                  <span className={cx("h-5 w-5", active ? "text-(--accent)" : "text-(--text)")}>
                     <SIcon className="h-5 w-5" />
                   </span>
-                  <span className={cx("text-lg font-semibold", active ? "text-[var(--accent)]" : "text-[var(--text)]")}>
+                  <span className={cx("text-lg font-semibold", active ? "text-(--accent)" : "text-(--text)")}>
                     {s.label}
                   </span>
                 </button>
@@ -362,7 +364,7 @@ function SidebarContent({ activeId, sections, onNav, onCopy, mobileClose }) {
       {mobileClose && (
         <button
           onClick={mobileClose}
-          className="mt-6 w-full rounded-xl border border-[var(--border)] bg-[var(--soft)] px-4 py-3 text-sm hover:opacity-90 transition"
+          className="mt-6 w-full rounded-xl border border-(--border) bg-(--soft) px-4 py-3 text-sm hover:opacity-90 transition"
         >
           Close
         </button>
@@ -376,7 +378,7 @@ function PortfolioControls({ categories, selected, onSelect, query, setQuery, re
     <div className="mb-8 flex flex-col gap-4">
       <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-md">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--subtext)]">
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-(--subtext)">
             <Icon.Search className="h-5 w-5" />
           </span>
           <input
@@ -384,9 +386,9 @@ function PortfolioControls({ categories, selected, onSelect, query, setQuery, re
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search projects (title, tech, category...)"
             className={cx(
-              "w-full rounded-xl border bg-[var(--input-bg)] pl-11 pr-4 py-3 text-sm text-[var(--text)] outline-none transition",
-              "border-[var(--border-strong)] placeholder:text-[var(--placeholder)]",
-              "focus:border-[var(--accent)] border-2"
+              "w-full rounded-xl border bg-(--input-bg) pl-11 pr-4 py-3 text-sm text-(--text) outline-none transition",
+              "border-(--border-strong) placeholder:text-(--placeholder)",
+              "focus:border-(--accent) border-2"
             )}
           />
         </div>
@@ -403,8 +405,8 @@ function PortfolioControls({ categories, selected, onSelect, query, setQuery, re
               className={cx(
                 "rounded-full border px-4 py-2 text-xs font-semibold transition",
                 active
-                  ? "border-transparent bg-[var(--accent)] text-white shadow-[0_12px_30px_rgba(0,0,0,.18)]"
-                  : "border-[var(--border)] bg-[var(--soft)] text-[var(--text)] hover:opacity-90"
+                  ? "border-transparent bg-(--accent) text-white shadow-[0_12px_30px_rgba(0,0,0,.18)]"
+                  : "border-(--border) bg-(--soft) text-(--text) hover:opacity-90"
               )}
             >
               {c}
@@ -450,7 +452,7 @@ function ProjectModal({ project, onClose }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[80] flex items-center justify-center px-4 py-6"
+      className="fixed inset-0 z-80 flex items-center justify-center px-4 py-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -465,17 +467,17 @@ function ProjectModal({ project, onClose }) {
         animate="show"
         exit="hidden"
         transition={{ duration: 0.22, ease: "easeOut" }}
-        className="relative z-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--panel)] shadow-soft"
+        className="relative z-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-(--border) bg-(--panel) shadow-soft"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] px-5 sm:px-7 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-(--border) px-5 sm:px-7 py-5">
           <div>
             <h3 className="text-xl sm:text-2xl font-semibold">{project.title}</h3>
-            <p className="mt-1 text-sm text-[var(--subtext)]">{project.subtitle}</p>
+            <p className="mt-1 text-sm text-(--subtext)">{project.subtitle}</p>
           </div>
 
           <button
             onClick={onClose}
-            className="rounded-xl border border-[var(--border)] bg-[var(--soft)] p-2 hover:opacity-90 transition"
+            className="rounded-xl border border-(--border) bg-(--soft) p-2 hover:opacity-90 transition"
             aria-label="Close modal"
           >
             <Icon.X className="h-5 w-5" />
@@ -484,8 +486,8 @@ function ProjectModal({ project, onClose }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 px-5 sm:px-7 py-6">
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--soft)]">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-transparent pointer-events-none" />
+            <div className="relative overflow-hidden rounded-lg border border-(--border) bg-(--soft)">
+              <div className="absolute inset-0 bg-linear-to-t from-black/40 via-black/0 to-transparent pointer-events-none" />
 
               <AnimatePresence mode="wait">
                 <motion.img
@@ -556,7 +558,7 @@ function ProjectModal({ project, onClose }) {
 
             <div className="mt-4 flex flex-wrap gap-2">
               {(project.stack || []).map((t) => (
-                <span key={t} className="rounded-full border border-[var(--border)] bg-[var(--soft)] px-3 py-1 text-xs text-[var(--subtext)]">
+                <span key={t} className="rounded-full border border-(--border) bg-(--soft) px-3 py-1 text-xs text-(--subtext)">
                   {t}
                 </span>
               ))}
@@ -565,14 +567,14 @@ function ProjectModal({ project, onClose }) {
 
           <div className="lg:col-span-5">
             <h4 className="text-base font-semibold">About this project</h4>
-            <p className="mt-2 text-sm text-[var(--subtext)] leading-relaxed text-justify">{project.description}</p>
+            <p className="mt-2 text-sm text-(--subtext) leading-relaxed text-justify">{project.description}</p>
 
-            <div className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--soft)] p-4">
+            <div className="mt-5 rounded-2xl border border-(--border) bg-(--soft) p-4">
               <h5 className="text-sm font-semibold">Key Features</h5>
-              <ul className="mt-3 space-y-2 text-sm text-[var(--subtext)]">
+              <ul className="mt-3 space-y-2 text-sm text-(--subtext)">
                 {(project.features || []).map((f) => (
                   <li key={f} className="flex gap-2">
-                    <span className="mt-[6px] h-2 w-2 rounded-full bg-[var(--accent)] shrink-0" />
+                    <span className="mt-1.5 h-2 w-2 rounded-full bg-(--accent) shrink-0" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -590,16 +592,16 @@ function ProjectModal({ project, onClose }) {
 
               <button
                 onClick={() => openLink(project.github, "GitHub")}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--soft)] px-6 py-3 text-sm font-semibold hover:opacity-90 transition"
+                className="inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--soft) px-6 py-3 text-sm font-semibold hover:opacity-90 transition"
               >
                 <Icon.Github className="h-5 w-5" />
                 GitHub Repo
               </button>
             </div>
 
-            <p className="mt-3 text-xs text-[var(--subtext)]">
-              Tip: Press <span className="text-[var(--accent)] font-semibold">ESC</span> to close,{" "}
-              <span className="text-[var(--accent)] font-semibold">← →</span> to navigate.
+            <p className="mt-3 text-xs text-(--subtext)">
+              Tip: Press <span className="text-(--accent) font-semibold">ESC</span> to close,{" "}
+              <span className="text-(--accent) font-semibold">← →</span> to navigate.
             </p>
           </div>
         </div>
@@ -634,13 +636,13 @@ function TopRightControls({ dark, onToggleMode, paletteOpen, setPaletteOpen, pal
 
   return (
     <>
-      <div className="fixed top-3 right-4 z-[70] flex  items-center gap-2">
+      <div className="fixed top-3 right-4 z-70 flex  items-center gap-2">
         {/* Mode Button */}
         <button
           onClick={onToggleMode}
           className={cx(
-            "rounded-full border border-[var(--border)] bg-[var(--panel)]/90 backdrop-blur p-2 shadow-soft transition",
-            "hover:shadow-[0_10px_30px_rgba(0,0,0,.18)] hover:-translate-y-[1px]"
+            "rounded-full border border-(--border) bg-(--panel)/90 backdrop-blur p-2 shadow-soft transition",
+            "hover:shadow-[0_10px_30px_rgba(0,0,0,.18)] hover:-translate-y-px"
           )}
           aria-label="Toggle mode"
           title="Toggle mode"
@@ -654,8 +656,8 @@ function TopRightControls({ dark, onToggleMode, paletteOpen, setPaletteOpen, pal
         <button
           onClick={() => setPaletteOpen((p) => !p)}
           className={cx(
-            "rounded-full border border-[var(--border)] bg-[var(--panel)]/90 backdrop-blur p-2 shadow-soft transition",
-            "hover:shadow-[0_10px_30px_rgba(0,0,0,.18)] hover:-translate-y-[1px]"
+            "rounded-full border border-(--border) bg-(--panel)/90 backdrop-blur p-2 shadow-soft transition",
+            "hover:shadow-[0_10px_30px_rgba(0,0,0,.18)] hover:-translate-y-px"
           )}
           aria-label="Theme colors"
           title="Theme colors"
@@ -674,13 +676,13 @@ function TopRightControls({ dark, onToggleMode, paletteOpen, setPaletteOpen, pal
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className="fixed top-16 right-4 z-[70] w-[250px] rounded-xl border border-[var(--border)] bg-[var(--panel)]/95 backdrop-blur p-4 shadow-soft"
+            className="fixed top-16 right-4 z-70 w-[250px] rounded-xl border border-(--border) bg-(--panel)/95 backdrop-blur p-4 shadow-soft"
           >
             <div className="flex items-center justify-between">
               <p className="text-sm font-semibold">Theme Colors</p>
               <button
                 onClick={() => setPaletteOpen(false)}
-                className="rounded-lg border border-[var(--border)] bg-[var(--soft)] p-1.5 hover:opacity-90 transition"
+                className="rounded-lg border border-(--border) bg-(--soft) p-1.5 hover:opacity-90 transition"
                 aria-label="Close palette"
               >
                 <Icon.X className="h-4 w-4" />
@@ -695,7 +697,7 @@ function TopRightControls({ dark, onToggleMode, paletteOpen, setPaletteOpen, pal
                     onClick={() => onAccent(p.value)}
                     className={cx(
                       "relative h-9 w-9 rounded-full border transition hover:scale-105",
-                      active ? "border-transparent" : "border-[var(--border)]"
+                      active ? "border-transparent" : "border-(--border)"
                     )}
                     style={{ background: p.value }}
                     aria-label={p.name}
@@ -703,7 +705,7 @@ function TopRightControls({ dark, onToggleMode, paletteOpen, setPaletteOpen, pal
                   >
                     {active && (
                       <>
-                        <span className="absolute inset-0 rounded-full ring-2 ring-[var(--accent)]" />
+                        <span className="absolute inset-0 rounded-full ring-2 ring-(--accent)" />
                         <span className="absolute -inset-1 rounded-full opacity-40 blur-xs" style={{ background: p.value }} />
                       </>
                     )}
@@ -797,45 +799,59 @@ export default function App() {
     () => [
       {
         id: "p1",
-        title: "One Picture Project 1",
-        subtitle: "Landing page UI with clean layout",
+        title: "Student Submiting System",
+        subtitle: "Created with React and Tailwind CSS",
         category: "Web",
-        img: "/Web-page.jpg",
-        images: ["/Web-page.jpg","Image.jpg"],
-        live: "https://moridahmad-portfolio.netlify.app/Portfolios/One%20Picture/Pic_1/index.html",
+        img: "/assets/images/Ramin.PNG",
+        images: ["/assets/images/Ramin.PNG"],
+        live: "https://student-manager.pages.dev/",
         github: "",
-        stack: ["HTML", "CSS", "JavaScript"],
+        stack: ["React JS", "Tailwind CSS", "Supabase"],
         description:
-          "A clean landing page project designed to practice spacing, typography, responsive layout and modern UI structure.",
-        features: ["Fully responsive layout", "Clean sections and spacing", "Fast loading simple UI", "Easy to customize"],
+          "This is a private application used by a teacher to have the information of those students who graduted from university ",
+        features: ["Fully responsive layout", "Clean sections and spacing", "Fast loading simple UI", "Export XLSX"],
       },
       {
         id: "p2",
-        title: "Coffee Website",
-        subtitle: "Coffee shop UI concept design",
-        category: "Design",
-        img: "/Coffee-web.PNG",
-        images: ["/Coffee-web.PNG"],
-        live: "https://moridahmad-portfolio.netlify.app/Portfolios/One%20Picture/Pic_2/index.html",
+        title: "School project",
+        subtitle: "Create by HTML , CSS and Vanilla JS",
+        category: "Web",
+        img: "/assets/images/school.PNG",
+        images: ["/assets/images/school-1.PNG","/assets/images/school.PNG", "/assets/images/school-2.PNG", "/assets/images/school-3.PNG"],
+        live: "https://enqalab.netlify.app/",
         github: "",
         stack: ["HTML", "CSS", "JavaScript"],
         description:
-          "A stylish website template for a coffee shop featuring attractive visuals, neat layout and modern card sections.",
-        features: ["Modern coffee theme UI", "Hero section + call to action", "Section-based layout", "Mobile friendly"],
+          "A full responisve website for one of the best school in Herat for showing its all achivements and its activities plus other things.",
+        features: ["Modern web theme UI", "Hero section + call to action", "Section-based layout", "Mobile friendly"],
       },
       {
         id: "p3",
-        title: "App Page",
-        subtitle: "Product / app presentation website",
-        category: "App",
-        img: "/app-page.PNG",
-        images: ["/app-page.PNG"],
+        title: "CV Builder",
+        subtitle: "Create with React and CSS",
+        category: "Web",
+        img: "/assets/images/Cv.PNG",
+        images: ["/assets/images/Cv.PNG","/assets/images/cv-1.PNG","/assets/images/cv-2.PNG"],
         live: "https://moridahmad-portfolio.netlify.app/Portfolios/Multi%20Picture/Pic_1/index.html",
         github: "",
-        stack: ["HTML", "CSS", "JavaScript"],
+        stack: ["React", "CSS","React to PDF"],
         description:
-          "A website built to introduce and explain an application, focusing on clear presentation, sections, and modern UI layout.",
-        features: ["App presentation sections", "Readable typography", "Responsive grid", "Professional layout"],
+          "A website built to take the information of user and then within sec gives a clean Resume.",
+        features: ["Clean Export", "Readable typography", "Responsive grid", "Professional layout"],
+      },
+      {
+        id: "p4",
+        title: "Department website",
+        subtitle: "Create with React , tailwind CSS and frame motion",
+        category: "Web",
+        img: "/assets/images/uni.PNG",
+        images: ["/assets/images/uni-1.PNG","/assets/images/uni-2.PNG","/assets/images/un-4.PNG","/assets/images/uni.PNG"],
+        live: "https://moridahmad-portfolio.netlify.app/Portfolios/Multi%20Picture/Pic_1/index.html",
+        github: "",
+        stack: ["React", "CSS","Frame motion","React to PDF","PostgreSQL","Node JS","Express JS","Firebase"],
+        description:
+          "Still under work",
+        features: ["Clean Export", "Readable typography", "Responsive grid", "Professional layout","Stylish Transition"],
       },
     ],
     []
@@ -960,7 +976,7 @@ export default function App() {
       { title: "Call Us On", value: "+93 773 412 021",icon: <Phone size={22} className="mb-3 text-(--accent)"/> },
       { title: "Location", value: "Afghanistan, Herat", icon: <MapPinMinus size={22} className="mb-3 text-(--accent)"/> },
       { title: "Email", value: "moridahmad.876@gmail.com", icon: <Mail size={22} className="mb-3 text-(--accent)"/> },
-      { title: "Telegram", value: "@Morid001",icon: <Facebook size={22} className="mb-3 text-(--accent)"  /> },
+      { title: "Telegram", value: "@Morid001",icon: <Send size={22} className="mb-3 text-(--accent)"  /> },
     ],
     []
   );
@@ -1101,7 +1117,7 @@ export default function App() {
   }, [accent, dark]);
 
   return (
-    <div style={pageStyle} className="min-h-screen w-full bg-[var(--bg)] text-[var(--text)]">
+    <div style={pageStyle} className="min-h-screen w-full bg-(--bg) text-(--text)">
       <style>{`
         html { scroll-behavior: smooth; }
         .accent { color: var(--accent); }
@@ -1167,11 +1183,11 @@ export default function App() {
       />
 
       {/* Mobile Top bar */}
-      <div className="lg:hidden sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--panel)]/90 backdrop-blur">
+      <div className="lg:hidden sticky top-0 z-50 border-b border-(--border) bg-(--panel)/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <button
             onClick={() => setSidebarOpen((p) => !p)}
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--soft)] px-3 py-2 text-sm"
+            className="inline-flex items-center gap-2 rounded-lg border border-(--border) bg-(--soft) px-3 py-2 text-sm"
           >
             {sidebarOpen ? <Icon.X className="h-5 w-5" /> : <Icon.Menu className="h-5 w-5" />}
             Menu
@@ -1181,14 +1197,14 @@ export default function App() {
 
       <div className="mx-auto flex max-w-[1400px]">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex w-[250px] text-center shrink-0 border-r border-[var(--border)] bg-[var(--panel)] fixed left-0 top-0 h-screen px-6 py-8">
+        <aside className="hidden lg:flex w-[250px] text-center shrink-0 border-r border-(--border) bg-(--panel) fixed left-0 top-0 h-screen px-6 py-8">
           <SidebarContent activeId={activeId} sections={sections} onNav={scrollTo} onCopy={copyToClipboard} />
         </aside>
 
         {/* Mobile Sidebar */}
         <AnimatePresence>
           {sidebarOpen && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="lg:hidden fixed inset-0 z-[60]">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="lg:hidden fixed inset-0 z-60">
               <div className="absolute inset-0 bg-black/60" onClick={() => setSidebarOpen(false)} />
               <motion.aside
                 initial={{ x: -320 }}
@@ -1235,7 +1251,7 @@ export default function App() {
                     <span className="ml-1 opacity-70">|</span>
                   </h3>
 
-                  <p className="mt-5 text-base sm:text-lg text-[var(--subtext)] leading-relaxed">
+                  <p className="mt-5 text-base sm:text-lg text-(--subtext) leading-relaxed">
                     I am a web designer with extensive experience for over 2 years. My expertise is to create web
                     design, graphic design, and many more...
                   </p>
@@ -1253,7 +1269,7 @@ export default function App() {
 
                     <button
                       onClick={() => copyToClipboard("moridahmad.876@gmail.com")}
-                      className="rounded-full border border-[var(--border)] bg-[var(--soft)] px-7 py-3 text-[var(--text)] font-semibold text-lg hover:opacity-90 transition"
+                      className="rounded-full border border-(--border) bg-(--soft) px-7 py-3 text-(--text) font-semibold text-lg hover:opacity-90 transition"
                     >
                       Copy Email
                     </button>
@@ -1269,7 +1285,7 @@ export default function App() {
                   className="lg:col-span-5 relative"
                 >
                   <div className="photoFrame relative mx-auto w-[260px] sm:w-[320px]">
-                    <div className="rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--soft)]">
+                    <div className="rounded-lg overflow-hidden border border-(--border) bg-(--soft)">
                       <img
                         src="/Image.jpg"
                         alt="Morid Ahmad Azizi"
@@ -1304,7 +1320,7 @@ export default function App() {
                     I&apos;m Morid Ahmad Azizi and <span className="accent">Web Developer</span>
                   </h3>
 
-                  <p className="mt-4 text-[var(--subtext)] leading-relaxed">
+                  <p className="mt-4 text-(--subtext) leading-relaxed">
                     I&apos;m a 17-year-old tech enthusiast and creative learner from Afghanistan. With a strong passion
                     for both design and technology, I’ve built skills including HTML, CSS, JavaScript, QuickBooks,
                     Zoho Books, and the full Adobe Suite.
@@ -1324,7 +1340,7 @@ export default function App() {
                       href="https://mail.google.com/mail/?view=cm&fs=1&to=moridahmad.876@gmail.com&su=Hiring%20Inquiry&body=Hi%20Morid%20Ahmad,%0AI%E2%80%99m%20interested%20in%20working%20with%20you."
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-full border border-[var(--border)] bg-[var(--soft)] px-7 py-3 text-[var(--text)] font-semibold hover:opacity-90 transition"
+                      className="rounded-full border border-(--border) bg-(--soft) px-7 py-3 text-(--text) font-semibold hover:opacity-90 transition"
                       onClick={() => toast.info("Opening email...")}
                     >
                       Hire Me
@@ -1359,13 +1375,13 @@ export default function App() {
                     whileInView="show"
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.48, delay: idx * 0.03 }}
-                    className="rounded-xl border border-[var(--border)] bg-[var(--panel)] p-6 text-center shadow-soft  transition group"
+                    className="rounded-xl border border-(--border) bg-(--panel) p-6 text-center shadow-soft  transition group"
                   >
-                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)] transition">
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-(--accent) transition">
                       <span className="text-white font-bold group-hover:scale-80 group-hover:text-white  transition">{s.icon}</span>
                     </div>
                     <h4 className="text-lg font-semibold">{s.title}</h4>
-                    <p className="mt-3 text-sm text-[var(--subtext)] leading-relaxed">{s.desc}</p>
+                    <p className="mt-3 text-sm text-(--subtext) leading-relaxed">{s.desc}</p>
                   </motion.div>
                 ))}
               </div>
@@ -1401,15 +1417,15 @@ export default function App() {
                     onClick={() => {
                       setSelectedProject(p);
                     }}
-                    className="group text-left rounded-xl border border-[var(--border)] bg-[var(--panel)] overflow-hidden shadow-soft hover:translate-y-[-3px] transition"
+                    className="group text-left rounded-xl border border-(--border) bg-(--panel) overflow-hidden shadow-soft hover:translate-y-[-3px] transition"
                   >
-                    <div className="relative aspect-[16/10] bg-[var(--soft)] overflow-hidden">
+                    <div className="relative aspect-16/10 bg-(--soft) overflow-hidden">
                       <img
                         src={p.img}
                         alt={p.title}
                         className="h-full w-full object-cover opacity-95 group-hover:opacity-100 transition"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition" />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/55 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition" />
                       <div className="absolute bottom-3 left-3 right-3">
                         <div className="flex items-center justify-between gap-3">
                           <span className="rounded-full bg-black/45 border border-white/15 px-3 py-1 text-xs text-white">
@@ -1424,15 +1440,15 @@ export default function App() {
 
                     <div className="p-5">
                       <h4 className="font-semibold text-base">{p.title}</h4>
-                      <p className="mt-1 text-sm text-[var(--subtext)]">{p.subtitle}</p>
+                      <p className="mt-1 text-sm text-(--subtext)">{p.subtitle}</p>
                     </div>
                   </motion.button>
                 ))}
               </div>
 
               {filteredProjects.length === 0 && (
-                <div className="mt-10 rounded-2xl border border-[var(--border)] bg-[var(--soft)] p-8 text-center">
-                  <p className="text-sm text-[var(--subtext)]">No projects found. Try changing filter or search term.</p>
+                <div className="mt-10 rounded-2xl border border-(--border) bg-(--soft) p-8 text-center">
+                  <p className="text-sm text-(--subtext)">No projects found. Try changing filter or search term.</p>
                 </div>
               )}
             </div>
@@ -1452,11 +1468,11 @@ export default function App() {
                     whileInView="show"
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.45 }}
-                    className="rounded-xl border border-[var(--border)] bg-[var(--panel)] p-3 flex flex-col justify-center items-center shadow-soft"
+                    className="rounded-xl border border-(--border) bg-(--panel) p-3 flex flex-col justify-center items-center shadow-soft"
                   >
                     {c.icon}
                     <h4 className="font-semibold">{c.title}</h4>
-                    <p className="text-sm text-[var(--subtext)]">{c.value}</p>
+                    <p className="text-sm text-(--subtext)">{c.value}</p>
                   </motion.div>
                 ))}
               </div>
@@ -1468,7 +1484,7 @@ export default function App() {
                 whileInView="show"
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5 }}
-                className="mt-10 rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6 sm:p-8 shadow-soft"
+                className="mt-10 rounded-2xl border border-(--border) bg-(--panel) p-6 sm:p-8 shadow-soft"
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <Input
@@ -1508,9 +1524,9 @@ export default function App() {
                     placeholder="Message"
                     required
                     className={cx(
-                      "w-full rounded-xl border bg-[var(--input-bg)] px-4 py-3 text-[var(--text)] outline-none transition min-h-[140px]",
-                      "border-[var(--border-strong)] placeholder:text-[var(--placeholder)]",
-                      "focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/30"
+                      "w-full rounded-xl border bg-(--input-bg) px-4 py-3 text-(--text) outline-none transition min-h-[140px]",
+                      "border-(--border-strong) placeholder:text-(--placeholder)",
+                      "focus:border-(--accent) focus:ring-2 focus:ring-(--accent)/30"
                     )}
                   />
                 </div>
@@ -1524,12 +1540,12 @@ export default function App() {
                     {sending ? "Sending..." : "Send Message"}
                   </button>
 
-                  <div className="text-xs text-[var(--subtext)]">
+                  <div className="text-xs text-(--subtext)">
                     Or email:{" "}
                     <button
                       type="button"
                       onClick={() => copyToClipboard("moridahmad.876@gmail.com")}
-                      className="text-[var(--accent)] font-semibold hover:underline"
+                      className="text-(--accent) font-semibold hover:underline"
                     >
                       moridahmad.876@gmail.com
                     </button>
@@ -1537,7 +1553,8 @@ export default function App() {
                 </div>
               </motion.form>
 
-              <footer className="mt-5 pb-6 text-center text-sm text-[var(--subtext)]">
+              <Media />
+              <footer className="mt-2 pb-6 text-center text-sm text-(--subtext)">
                 © {new Date().getFullYear()} Morid Ahmad Azizi — Portfolio
               </footer>
             </div>
