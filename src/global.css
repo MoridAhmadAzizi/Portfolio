@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+
+
+body{
+    font-family: 'Times New Roman', Times, serif;
+}
+
+@font-face {
+    font-family: 'clicker';
+    src: url("/assets/fonts/ClickerScript-Regular.ttf");
+}
+
+.clicker
+{
+    font-family: 'clicker';
+}
