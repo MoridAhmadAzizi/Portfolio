@@ -853,6 +853,20 @@ export default function App() {
           "Still under work",
         features: ["Clean Export", "Readable typography", "Responsive grid", "Professional layout","Stylish Transition"],
       },
+      {
+        id: "p5",
+        title: "Mobile Appliation",
+        subtitle: "Create with Flutter,Object Box and firebase",
+        category: "Mobile App",
+        img: "/assets/images/app.png",
+        images: ["/assets/images/app-1.png","/assets/images/app.png"],
+        live: "https://moridahmad-portfolio.netlify.app/Portfolios/Multi%20Picture/Pic_1/index.html",
+        github: "",
+        stack: ["Flutter", "FireStore","Object Box","Cubit"],
+        description:
+          "Still under work",
+        features: ["Clean UI", "Readable typography", "Responsive grid", "Professional layout","Varient Sign in method","Safe data storage"],
+      },
     ],
     []
   );
@@ -884,9 +898,15 @@ export default function App() {
     () => [
       { name: "CSS", value: 76 },
       { name: "HTML", value: 90 },
-      { name: "JavaScript", value: 20 },
-      { name: "PhotoShop", value: 70 },
-      { name: "Corel Draw", value: 75 },
+      { name: "JavaScript", value: 40 },
+      {name: "React Vite", value: 70},
+      {name: "Tailwind CSS", value: 80},
+      {name: "Flutter", value: 50},
+      {name: "PosgreSQL", value: 80},
+            { name: "ICDL", value: 85 },
+
+
+
     ],
     []
   );
@@ -896,8 +916,11 @@ export default function App() {
       { name: "Illustrator", value: 60 },
       { name: "QuickBooks", value: 80 },
       { name: "ZohoBooks", value: 70 },
-      { name: "ICDL", value: 85 },
       { name: "English", value: 80 },
+      { name: "PhotoShop", value: 70 },
+      { name: "Corel Draw", value: 75 },
+      {name: "Firebase", value: 40},
+      {name: "Supabase", value: 60},
     ],
     []
   );
