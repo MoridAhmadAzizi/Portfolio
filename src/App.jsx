@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Calculator, CircuitBoardIcon, Code, Facebook, GitGraphIcon, LampDeskIcon, Languages, Laptop, Laptop2Icon, Mail, MapPinMinus, Phone, SearchCheck, Send, Star } from "lucide-react";
+import { Calculator, Calendar, Calendar1Icon, CalendarRange, CircuitBoardIcon, Code, Facebook, GitGraphIcon, LampDeskIcon, Languages, Laptop, Laptop2Icon, Mail, MapIcon, MapPin, MapPinMinus, Phone, SearchCheck, Send, Star } from "lucide-react";
 import Media from "./Media";
 
 function cx(...classes) {
@@ -287,7 +287,10 @@ function TimelineCard({ title, items }) {
           {items.map((it, idx) => (
             <div key={`${it.title}-${idx}`} className="relative">
               <div className="absolute -left-5 top-1.5 h-3 w-3 rounded-full bg-(--accent)" />
+              <div className="flex items-center gap-1 ">
+              <CalendarRange size={20}/>
               <p className="text-xs text-(--subtext)">{it.date}</p>
+              </div>
               <h4 className="mt-1 font-semibold">{it.title}</h4>
               <p className="mt-2 text-sm text-(--subtext) leading-relaxed text-justify">{it.text}</p>
             </div>
@@ -319,7 +322,7 @@ function Input({ label, value, onChange, placeholder, type = "text", required })
 
 function SidebarContent({ activeId, sections, onNav, onCopy, mobileClose }) {
   return (
-    <div className="relative h-full w-full">
+    <div className="relative h-full w-full text-center">
       <div className="mt-2">
         <div className="relative inline-block logoFrame px-5 py-3">
           <button onClick={() => onNav("home")} className="text-2xl font-semibold tracking-[0.25em] text-(--text) ">
@@ -455,7 +458,7 @@ function ProjectModal({ project, onClose }) {
       className="fixed inset-0 z-80 flex items-center justify-center px-4 py-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      exit={{ opacity: 0  }}
       aria-modal="true"
       role="dialog"
     >
@@ -487,7 +490,7 @@ function ProjectModal({ project, onClose }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 px-5 sm:px-7 py-6">
           <div className="lg:col-span-7">
             <div className="relative overflow-hidden rounded-lg border border-(--border) bg-(--soft)">
-              <div className="absolute inset-0 bg-linear-to-t from-black/40 via-black/0 to-transparent pointer-events-none" />
+              <div className="absolute inset-0" />
 
               <AnimatePresence mode="wait">
                 <motion.img
@@ -498,7 +501,7 @@ function ProjectModal({ project, onClose }) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.99 }}
                   transition={{ duration: 0.18 }}
-                  className="h-[230px] sm:h-[330px] w-full object-cover"
+                  className="h-[230px] sm:h-80 w-full object-cover"
                 />
               </AnimatePresence>
 
@@ -529,32 +532,6 @@ function ProjectModal({ project, onClose }) {
               )}
             </div>
 
-            {images.length > 1 && (
-              <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-                {images.map((src, i) => {
-                  const active = i === index;
-                  return (
-                    <button
-                      key={src + i}
-                      onClick={() => setIndex(i)}
-                      className={cx(
-                        "relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border transition",
-                        active ? "border-(--accent) shadow-[0_0_0_2px_rgba(0,0,0,0.05)]" : "border-(--border) hover:opacity-90"
-                      )}
-                      aria-label={`Thumbnail ${i + 1}`}
-                    >
-                      <img
-                        src={src}
-                        alt="thumbnail"
-                        className="h-full w-full object-cover  opacity-95"
-                    
-                      />
-                      {active && <span className="absolute inset-0 ring-2 ring-(--accent)" />}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
 
             <div className="mt-4 flex flex-wrap gap-2">
               {(project.stack || []).map((t) => (
@@ -984,12 +961,12 @@ export default function App() {
 
   const services = useMemo(
     () => [
-      { title: "Accountant", desc: "Creating company files for different industries using QuickBooks and Zoho Books.", icon: <Calculator size={30} /> },
-      { title: "General Computer Skills", desc: "Creating professional CVs, slides, databases in Excel/Access and more.", icon: <Laptop2Icon size={30}/> },
-      { title: "Graphic Design", desc: "UI design, business card design, packaging, posters, book covers, and more.", icon: <GitGraphIcon size={30}/> },
-      { title: "Web Design", desc: "Designing user-friendly and fully responsive UI for modern websites.", icon: <Code size={30}/> },
-      { title: "Research Support", desc: "Gathering and organizing information to support writing and documentation.", icon:<LampDeskIcon size={30}/> },
-      { title: "English Language Instructor", desc: "Structured learning paths to help students improve language skills.", icon: <Languages size={30}/> },
+      { title: "Accountant", desc: "Creating company files for different industries using QuickBooks and Zoho Books.", icon: <Calculator size={35} /> },
+      { title: "General Computer Skills", desc: "Creating professional CVs, slides, databases in Excel/Access and more.", icon: <Laptop2Icon size={35}/> },
+      { title: "Graphic Design", desc: "UI design, business card design, packaging, posters, book covers, and more.", icon: <GitGraphIcon size={35}/> },
+      { title: "Web Design", desc: "Designing user-friendly and fully responsive UI for modern websites.", icon: <Code size={35}/> },
+      { title: "Research Support", desc: "Gathering and organizing information to support writing and documentation.", icon:<LampDeskIcon size={35}/> },
+      { title: "English Language Instructor", desc: "Structured learning paths to help students improve language skills.", icon: <Languages size={35}/> },
     ],
     []
   );
@@ -997,7 +974,7 @@ export default function App() {
   const contactInfo = useMemo(
     () => [
       { title: "Call Us On", value: "+93 773 412 021",icon: <Phone size={22} className="mb-3 text-(--accent)"/> },
-      { title: "Location", value: "Afghanistan, Herat", icon: <MapPinMinus size={22} className="mb-3 text-(--accent)"/> },
+      { title: "Location", value: "Afghanistan, Herat", icon: <MapPin size={22} className="mb-3 text-(--accent)"/> },
       { title: "Email", value: "moridahmad.876@gmail.com", icon: <Mail size={22} className="mb-3 text-(--accent)"/> },
       { title: "Telegram", value: "@Morid001",icon: <Send size={22} className="mb-3 text-(--accent)"  /> },
     ],
@@ -1400,8 +1377,8 @@ export default function App() {
                     transition={{ duration: 0.48, delay: idx * 0.03 }}
                     className="rounded-xl border border-(--border) bg-(--panel) p-6 text-center shadow-soft  transition group"
                   >
-                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-(--accent) transition">
-                      <span className="text-white font-bold group-hover:scale-80 group-hover:text-white  transition">{s.icon}</span>
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full group-hover:bg-(--accent) transition">
+                      <span className="text-(--accent) font-bold group-hover:scale-70 group-hover:text-white transition duration-200">{s.icon}</span>
                     </div>
                     <h4 className="text-lg font-semibold">{s.title}</h4>
                     <p className="mt-3 text-sm text-(--subtext) leading-relaxed">{s.desc}</p>
