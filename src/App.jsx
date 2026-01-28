@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Calculator, Calendar, Calendar1Icon, CalendarRange, CircuitBoardIcon, Code, Facebook, GitGraphIcon, LampDeskIcon, Languages, Laptop, Laptop2Icon, Mail, MapIcon, MapPin, MapPinMinus, Phone, SearchCheck, Send, Star } from "lucide-react";
+import { Calculator, Calendar, Calendar1Icon, CalendarRange, CircuitBoardIcon, Code, Facebook, GitGraphIcon, LampDeskIcon, Languages, Laptop, Laptop2Icon, LucideSmartphone, Mail, MapIcon, MapPin, MapPinMinus, Phone, SearchCheck, Send, Smartphone, SmartphoneIcon, SmartphoneNfc, Star } from "lucide-react";
 import Media from "./Media";
 
 function cx(...classes) {
@@ -753,7 +753,7 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
-  const typeText = useTypewriter(["Web Designer", "Graphic Designer"], {
+  const typeText = useTypewriter(["Web Designer", "Mobile Developer"], {
     typeSpeed: 85,
     deleteSpeed: 45,
     delay: 1200,
@@ -835,8 +835,8 @@ export default function App() {
         title: "Mobile Appliation",
         subtitle: "Create with Flutter,Object Box and firebase",
         category: "Mobile App",
-        img: "/assets/images/app.png",
-        images: ["/assets/images/app-1.png","/assets/images/app.png"],
+        img: "/assets/images/mobile.png",
+        images: ["/assets/images/mobile.png"],
         live: "https://moridahmad-portfolio.netlify.app/Portfolios/Multi%20Picture/Pic_1/index.html",
         github: "",
         stack: ["Flutter", "FireStore","Object Box","Cubit"],
@@ -873,16 +873,12 @@ export default function App() {
 
   const skillsLeft = useMemo(
     () => [
-      { name: "CSS", value: 76 },
       { name: "HTML", value: 90 },
+      { name: "CSS", value: 76 },
       { name: "JavaScript", value: 40 },
       {name: "React Vite", value: 70},
       {name: "Tailwind CSS", value: 80},
-      {name: "Flutter", value: 50},
       {name: "PosgreSQL", value: 80},
-            { name: "ICDL", value: 85 },
-
-
 
     ],
     []
@@ -890,12 +886,10 @@ export default function App() {
 
   const skillsRight = useMemo(
     () => [
-      { name: "Illustrator", value: 60 },
-      { name: "QuickBooks", value: 80 },
-      { name: "ZohoBooks", value: 70 },
+      {name: "Flutter", value: 50},
+      {name: "Dart", value: 60},
+      { name: "ICDL", value: 85 },
       { name: "English", value: 80 },
-      { name: "PhotoShop", value: 70 },
-      { name: "Corel Draw", value: 75 },
       {name: "Firebase", value: 40},
       {name: "Supabase", value: 60},
     ],
@@ -915,19 +909,14 @@ export default function App() {
         text: "Completed training in computer fundamentals, MS Office, file organization, and internet usage for modern office environments.",
       },
       {
-        date: "2024/11/12 - 2025/01/11",
-        title: "Graphic Design",
-        text: "Learned design principles using Photoshop, CorelDRAW and Illustrator with a focus on branding, layout, and visual storytelling.",
-      },
-      {
-        date: "2025/06/12 - 2025/08/01",
-        title: "Accountant",
-        text: "Hands-on experience with QuickBooks and Zoho Books managing invoices, expenses, and reports while automating daily accounting tasks.",
-      },
-      {
         date: "2025/07/21 - Ongoing",
         title: "Full Stack Course (Ongoing)",
         text: "Improving skills beyond basics with deeper study of JavaScript and upcoming backend + frameworks.",
+      },
+      {
+        date: "2025/12/29 - Ongoing",
+        title: "Dart and Flutter Course",
+        text: "Improving skills beyond basics with deeper study of Dart and Flutter + Firebase for Mobile applications.",
       },
     ],
     []
@@ -941,11 +930,6 @@ export default function App() {
         text: "Handling daily financial transactions and bookkeeping with transparency and responsibility; focusing on sincerity and long-term value.",
       },
       {
-        date: "2024/11/12 - 2025/03/05",
-        title: "Maharat Printing Press",
-        text: "Designed flyers, posters, and promotional materials under deadlines while maintaining creativity and accuracy.",
-      },
-      {
         date: "2022/03/12 - Ongoing",
         title: "Nab Azhar TOEFL House & Andisha Tawana",
         text: "Teaching English for beginner/intermediate learners with interactive methods; emphasizing speaking confidence and practical grammar.",
@@ -953,6 +937,11 @@ export default function App() {
       {
         date: "2025/06/25 - Ongoing",
         title: "Coding Team",
+        text: "Contributed to multiple projects, improved teamwork, communication, time management, and real-world problem solving.",
+      },
+      {
+        date: "2025/12/25 - Ongoing",
+        title: "Nano Tech Accountant Company",
         text: "Contributed to multiple projects, improved teamwork, communication, time management, and real-world problem solving.",
       },
     ],
@@ -963,7 +952,7 @@ export default function App() {
     () => [
       { title: "Accountant", desc: "Creating company files for different industries using QuickBooks and Zoho Books.", icon: <Calculator size={35} /> },
       { title: "General Computer Skills", desc: "Creating professional CVs, slides, databases in Excel/Access and more.", icon: <Laptop2Icon size={35}/> },
-      { title: "Graphic Design", desc: "UI design, business card design, packaging, posters, book covers, and more.", icon: <GitGraphIcon size={35}/> },
+      { title: "Mobile Application", desc: "UI design, business card design, packaging, posters, book covers, and more.", icon: <LucideSmartphone size={35}/> },
       { title: "Web Design", desc: "Designing user-friendly and fully responsive UI for modern websites.", icon: <Code size={35}/> },
       { title: "Research Support", desc: "Gathering and organizing information to support writing and documentation.", icon:<LampDeskIcon size={35}/> },
       { title: "English Language Instructor", desc: "Structured learning paths to help students improve language skills.", icon: <Languages size={35}/> },
@@ -1077,14 +1066,8 @@ export default function App() {
     }
   };
 
-  /**
-   * ✅ Better UI Variables:
-   * - border stronger in light mode
-   * - inputs are clearer in light mode
-   */
   const pageStyle = useMemo(() => {
     if (!dark) {
-      // LIGHT MODE
       return {
         "--accent": accent,
         "--bg": "#f6f7fb",
@@ -1099,8 +1082,6 @@ export default function App() {
         "--input-bg": "#ffffff",
       };
     }
-
-    // DARK MODE
     return {
       "--accent": accent,
       "--bg": "#151515",
@@ -1167,8 +1148,6 @@ export default function App() {
       `}</style>
 
       <ToastContainer position="top-right" autoClose={2200} newestOnTop theme={dark ? "dark" : "light"} />
-
-      {/* ✅ TOP RIGHT Controls */}
       <TopRightControls
         dark={dark}
         onToggleMode={() => {
@@ -1181,8 +1160,6 @@ export default function App() {
         accent={accent}
         onAccent={onChangeAccent}
       />
-
-      {/* Mobile Top bar */}
       <div className="lg:hidden sticky top-0 z-50 border-b border-(--border) bg-(--panel)/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <button
@@ -1253,7 +1230,7 @@ export default function App() {
 
                   <p className="mt-5 text-base sm:text-lg text-(--subtext) leading-relaxed">
                     I am a web designer with extensive experience for over 2 years. My expertise is to create web
-                    design, graphic design, and many more...
+                    design, Mobile Applications, and many more...
                   </p>
 
                   <div className="mt-8 mb-8 flex flex-wrap items-center gap-3">
@@ -1321,9 +1298,9 @@ export default function App() {
                   </h3>
 
                   <p className="mt-4 text-(--subtext) leading-relaxed">
-                    I&apos;m a 17-year-old tech enthusiast and creative learner from Afghanistan. With a strong passion
-                    for both design and technology, I’ve built skills including HTML, CSS, JavaScript, QuickBooks,
-                    Zoho Books, and the full Adobe Suite.
+                    I&apos;m a 18-year-old tech enthusiast and creative learner from Afghanistan. With a strong passion
+                    for both design and technology, I’ve built skills including HTML, CSS, JavaScript, React Vite,
+                    Tailwind CSS, PostgreSQL , Dart and Flutter.
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-3">
