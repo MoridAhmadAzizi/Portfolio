@@ -33,7 +33,7 @@ const ContactSection = () => {
               >
                 {config.email.replace(/@/g, "(at)")}
               </a>{" "}
-              or send a message using the form.
+              for project inquiries.
             </CardDescription>
           </CardHeader>
           <CardContent>
