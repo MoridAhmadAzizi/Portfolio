@@ -1,90 +1,81 @@
 "use client";
+
 import Image from "next/image";
-import React from "react";
-import {
-  Modal,
-  ModalBody,
-  ModalContent,
-  ModalFooter,
-  ModalTrigger,
-} from "../ui/animated-modal";
-import { FloatingDock } from "../ui/floating-dock";
 import Link from "next/link";
-
-import SmoothScroll from "../smooth-scroll";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle,
+  DialogTrigger,
+} from "../ui/dialog";
+import { Button } from "../ui/button";
+import { FloatingDock } from "../ui/floating-dock";
 import projects, { Project } from "@/data/projects";
-import { cn } from "@/lib/utils";
 import { SectionHeader } from "./section-header";
-
 import SectionWrapper from "../ui/section-wrapper";
 
-const ProjectsSection = () => {
+export default function ProjectsSection() {
   return (
-    <SectionWrapper id="projects" className="max-w-7xl mx-auto md:h-[130vh]">
-      <SectionHeader id='projects' title="Projects" />
-      <div className="grid grid-cols-1 md:grid-cols-3">
-        {projects.map((project, index) => (
-          <Modall key={project.src} project={project} />
+    <SectionWrapper id="projects" className="max-w-7xl mx-auto px-4 pb-20">
+      <SectionHeader id="projects" title="Projects" className="static mb-12" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project) => (
+          <ProjectDialog key={project.id} project={project} />
         ))}
       </div>
     </SectionWrapper>
   );
-};
-const Modall = ({ project }: { project: Project }) => {
+}
+
+function ProjectDialog({ project }: { project: Project }) {
   return (
-    <div className="flex items-center justify-center">
-      <Modal>
-        <ModalTrigger className="bg-transparent flex justify-center group/modal-btn">
-          <div
-            className="relative w-[400px] h-auto rounded-lg overflow-hidden"
-            style={{ aspectRatio: "3/2" }}
-          >
-            <Image
-              className="absolute w-full h-full top-0 left-0 hover:scale-[1.05] transition-all"
-              src={project.src}
-              alt={project.title}
-              width={300}
-              height={300}
-            />
-            <div className="absolute w-full h-1/2 bottom-0 left-0 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none">
-              <div className="flex flex-col h-full items-start justify-end p-6">
-                <div className="text-lg text-left">{project.title}</div>
-                <div className="text-xs bg-white text-black rounded-lg w-fit px-2">
-                  {project.category}
-                </div>
-              </div>
-            </div>
-          </div>
-        </ModalTrigger>
-        <ModalBody className="md:max-w-4xl md:max-h-[80%] overflow-auto">
-          <SmoothScroll isInsideModal={true}>
-            <ModalContent>
-              <ProjectContents project={project} />
-            </ModalContent>
-          </SmoothScroll>
-          <ModalFooter className="gap-4">
-            <button className="px-2 py-1 bg-gray-200 text-black dark:bg-black dark:border-black dark:text-white border border-gray-300 rounded-md text-sm w-28">
-              Cancel
-            </button>
-            <Link href={project.live} target="_blank">
-              <button className="bg-black text-white dark:bg-white dark:text-black text-sm px-2 py-1 rounded-md border border-black w-28">
-                Visit
-              </button>
+    <Dialog>
+      <DialogTrigger className="group block w-full min-w-0 rounded-lg text-left">
+        <span className="relative block aspect-[3/2] w-full overflow-hidden rounded-lg text-white">
+          <Image
+            className="absolute inset-0 h-full w-full object-cover transition-transform group-hover:scale-105"
+            src={project.src}
+            alt=""
+            width={300}
+            height={300}
+          />
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 flex h-1/2 flex-col items-start justify-end bg-gradient-to-t from-black via-black/85 to-transparent p-6">
+            <span className="text-lg">{project.title}</span>
+            <span className="w-fit rounded-lg bg-white px-2 text-xs text-black">
+              {project.category}
+            </span>
+          </span>
+        </span>
+      </DialogTrigger>
+      <DialogContent className="flex max-h-[85dvh] w-[calc(100%-2rem)] max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl p-0">
+        <header className="shrink-0 border-b px-5 py-4 pr-12">
+          <DialogTitle>{project.title}</DialogTitle>
+          <DialogDescription>{project.category}</DialogDescription>
+        </header>
+        <div className="min-h-0 overflow-y-auto overscroll-contain p-4 md:p-8">
+          <ProjectContents project={project} />
+        </div>
+        <DialogFooter className="shrink-0 gap-2 border-t px-5 py-4">
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <Button asChild>
+            <Link href={project.live} target="_blank" rel="noopener noreferrer">
+              Visit
             </Link>
-          </ModalFooter>
-        </ModalBody>
-      </Modal>
-    </div>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
-};
-export default ProjectsSection;
+}
 
 const ProjectContents = ({ project }: { project: Project }) => {
   return (
     <>
-      <h4 className="text-lg md:text-2xl text-neutral-600 dark:text-neutral-100 font-bold text-center mb-8">
-        {project.title}
-      </h4>
       <div className="flex flex-col md:flex-row md:justify-evenly max-w-screen overflow-hidden md:overflow-visible">
         <div className="flex flex-row md:flex-col-reverse justify-center items-center gap-2 text-3xl mb-8">
           <p className="text-sm mt-1 text-neutral-600 dark:text-neutral-500">
@@ -103,35 +94,6 @@ const ProjectContents = ({ project }: { project: Project }) => {
           </div>
         )}
       </div>
-      {/* <div className="flex justify-center items-center">
-        {project.screenshots.map((image, idx) => (
-          <motion.div
-            key={"images" + idx}
-            style={{
-              rotate: Math.random() * 20 - 10,
-            }}
-            whileHover={{
-              scale: 1.1,
-              rotate: 0,
-              zIndex: 100,
-            }}
-            whileTap={{
-              scale: 1.1,
-              rotate: 0,
-              zIndex: 100,
-            }}
-            className="rounded-xl -mr-4 mt-4 p-1 bg-white dark:bg-neutral-800 dark:border-neutral-700 border border-neutral-100 flex-shrink-0 overflow-hidden"
-          >
-            <Image
-              src={`${project.src.split("1.png")[0]}${image}`}
-              alt="screenshots"
-              width="500"
-              height="500"
-              className="rounded-lg h-20 w-20 md:h-40 md:w-40 object-cover flex-shrink-0"
-            />
-          </motion.div>
-        ))}
-      </div> */}
       {project.content}
     </>
   );
